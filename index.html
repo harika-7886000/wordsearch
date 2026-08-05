@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Word Search - Algorithm Visualizer</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="brand">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+                        <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+                        <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+                        <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+                        <path d="M10 6.5h4M6.5 10v4M17.5 10v4M10 17.5h4" stroke-dasharray="2 2" stroke-width="1.5"></path>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <h1>Word Search Visualizer</h1>
+                    <span class="badge">Backtracking DFS Algorithm</span>
+                </div>
+            </div>
+
+            <div class="header-actions">
+                <!-- Theme Toggle Button -->
+                <button id="btn-theme" class="icon-btn" title="Toggle Light/Dark Theme" aria-label="Toggle Theme">
+                    <svg class="sun-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                    <svg class="moon-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                </button>
+
+                <!-- Fullscreen Toggle Button -->
+                <button id="btn-fullscreen" class="icon-btn" title="Toggle Fullscreen" aria-label="Toggle Fullscreen">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Toolbar / Control Bar -->
+        <div class="control-toolbar card">
+            <div class="playback-controls">
+                <button id="btn-start" class="btn btn-primary" title="Start Visualization">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                    <span>Start</span>
+                </button>
+
+                <button id="btn-pause" class="btn btn-secondary" disabled title="Pause Visualization">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+                    <span>Pause</span>
+                </button>
+
+                <button id="btn-prev" class="btn btn-secondary" disabled title="Previous Step">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><polygon points="19 20 9 12 19 4 19 20"></polygon><line x1="5" y1="19" x2="5" y2="5" stroke="currentColor" stroke-width="3"></line></svg>
+                    <span>Prev Step</span>
+                </button>
+
+                <button id="btn-next" class="btn btn-secondary" disabled title="Next Step">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><polygon points="5 4 15 12 5 20 5 4"></polygon><line x1="19" y1="5" x2="19" y2="19" stroke="currentColor" stroke-width="3"></line></svg>
+                    <span>Next Step</span>
+                </button>
+
+                <button id="btn-restart" class="btn btn-secondary" title="Restart Execution">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6"></path><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+                    <span>Restart</span>
+                </button>
+
+                <button id="btn-shuffle" class="btn btn-outline" title="Shuffle Board Letters">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"></path></svg>
+                    <span>Shuffle Letters</span>
+                </button>
+
+                <button id="btn-reset" class="btn btn-danger" title="Reset Grid & Inputs">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                    <span>Reset</span>
+                </button>
+
+                <button id="btn-example" class="btn btn-outline btn-example-highlight" title="Open Custom Example Generator">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                    <span>Generate Example</span>
+                </button>
+            </div>
+
+            <!-- Speed Dropdown Menu (With Down Arrow Icon), Timeline Slider & Step Counter -->
+            <div class="toolbar-right-group">
+                <div class="speed-dropdown-container" id="speed-dropdown-container" data-speed="1">
+                    <svg class="speed-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                    <select id="speed-dropdown" class="speed-dropdown-select" aria-label="Select Speed">
+                        <option value="0.25">0.25x Slow</option>
+                        <option value="0.5">0.5x</option>
+                        <option value="1" selected>1.0x Normal</option>
+                        <option value="2">2.0x Fast</option>
+                        <option value="5">5.0x Turbo</option>
+                    </select>
+                    <svg class="down-arrow-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </div>
+
+                <!-- Timeline Scrubber Slider -->
+                <div class="timeline-group">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                    <input type="range" id="timeline-slider" class="timeline-slider" min="0" max="0" value="0" step="1" title="Execution Timeline">
+                </div>
+
+                <div class="progress-badge">
+                    <span id="step-counter" class="step-counter">Step 0 / 0</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Layout -->
+        <main class="dashboard">
+            <!-- Left Column: Pseudocode, Live Variables, Statistics -->
+            <section class="left-panel">
+                <!-- 1. Pseudocode Card -->
+                <div class="card code-card">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                            <h2>Algorithm Pseudocode</h2>
+                        </div>
+                    </div>
+                    <div class="code-container" id="code-container">
+                        <pre id="pseudocode-display"><code><span class="code-line" data-line="1"><span class="line-num">1</span><span class="kw">function</span> <span class="fn">wordSearch</span>(board, word)</span><span class="code-line" data-line="2"><span class="line-num">2</span>{</span><span class="code-line" data-line="3"><span class="line-num">3</span>    <span class="kw">for</span>(row=0; row&lt;board.length; row++)</span><span class="code-line" data-line="4"><span class="line-num">4</span>    {</span><span class="code-line" data-line="5"><span class="line-num">5</span>        <span class="kw">for</span>(col=0; col&lt;board[0].length; col++)</span><span class="code-line" data-line="6"><span class="line-num">6</span>        {</span><span class="code-line" data-line="7"><span class="line-num">7</span>            <span class="kw">if</span>(<span class="fn">search</span>(board, word, row, col, 0))</span><span class="code-line" data-line="8"><span class="line-num">8</span>            {</span><span class="code-line" data-line="9"><span class="line-num">9</span>                <span class="kw">return</span> <span class="val">true</span></span><span class="code-line" data-line="10"><span class="line-num">10</span>            }</span><span class="code-line" data-line="11"><span class="line-num">11</span>        }</span><span class="code-line" data-line="12"><span class="line-num">12</span>    }</span><span class="code-line" data-line="13"><span class="line-num">13</span>    <span class="kw">return</span> <span class="val">false</span></span><span class="code-line" data-line="14"><span class="line-num">14</span>}</span><span class="code-line" data-line="15"><span class="line-num">15</span><span class="kw">function</span> <span class="fn">search</span>(board, word, row, col, index)</span><span class="code-line" data-line="16"><span class="line-num">16</span>{</span><span class="code-line" data-line="17"><span class="line-num">17</span>    n = board.length</span><span class="code-line" data-line="18"><span class="line-num">18</span>    m = board[0].length</span><span class="code-line" data-line="19"><span class="line-num">19</span>    <span class="kw">if</span>(row&lt;0 || row&gt;=n || col&lt;0 || col&gt;=m)</span><span class="code-line" data-line="20"><span class="line-num">20</span>        <span class="kw">return</span> <span class="val">false</span></span><span class="code-line" data-line="21"><span class="line-num">21</span>    <span class="kw">if</span>(board[row][col] != word[index])</span><span class="code-line" data-line="22"><span class="line-num">22</span>        <span class="kw">return</span> <span class="val">false</span></span><span class="code-line" data-line="23"><span class="line-num">23</span>    <span class="kw">if</span>(index == word.length-1)</span><span class="code-line" data-line="24"><span class="line-num">24</span>        <span class="kw">return</span> <span class="val">true</span></span><span class="code-line" data-line="25"><span class="line-num">25</span>    temp = board[row][col]</span><span class="code-line" data-line="26"><span class="line-num">26</span>    board[row][col] = <span class="str">'#'</span></span><span class="code-line" data-line="27"><span class="line-num">27</span>    found =</span><span class="code-line" data-line="28"><span class="line-num">28</span>        <span class="fn">search</span>(board, word, row-1, col, index+1) ||</span><span class="code-line" data-line="29"><span class="line-num">29</span>        <span class="fn">search</span>(board, word, row+1, col, index+1) ||</span><span class="code-line" data-line="30"><span class="line-num">30</span>        <span class="fn">search</span>(board, word, row, col-1, index+1) ||</span><span class="code-line" data-line="31"><span class="line-num">31</span>        <span class="fn">search</span>(board, word, row, col+1, index+1)</span><span class="code-line" data-line="32"><span class="line-num">32</span>    board[row][col] = temp</span><span class="code-line" data-line="33"><span class="line-num">33</span>    <span class="kw">return</span> found</span><span class="code-line" data-line="34"><span class="line-num">34</span>}</span></code></pre>
+                    </div>
+                </div>
+
+                <!-- 2. Live Variables Panel -->
+                <div class="card vars-card">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V4h16v3M9 20h6M12 4v16"></path></svg>
+                            <h2>Live Variables</h2>
+                        </div>
+                    </div>
+                    <div class="vars-grid">
+                        <div class="var-box"><span class="var-label">row</span><span class="var-value" id="var-row">-</span></div>
+                        <div class="var-box"><span class="var-label">col</span><span class="var-value" id="var-col">-</span></div>
+                        <div class="var-box"><span class="var-label">index</span><span class="var-value" id="var-index">-</span></div>
+                        <div class="var-box"><span class="var-label">board[r][c]</span><span class="var-value" id="var-curchar">-</span></div>
+                        <div class="var-box"><span class="var-label">word[index]</span><span class="var-value" id="var-targetchar">-</span></div>
+                        <div class="var-box"><span class="var-label">temp</span><span class="var-value" id="var-temp">-</span></div>
+                        <div class="var-box full-width"><span class="var-label">found</span><span class="var-value" id="var-found">-</span></div>
+                    </div>
+                </div>
+
+                <!-- 3. Algorithm Statistics Panel -->
+                <div class="card stats-card">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                            <h2>Algorithm Statistics</h2>
+                        </div>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-box">
+                            <span class="stat-value" id="stat-curr-depth">0</span>
+                            <span class="stat-label">Current Depth</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-value" id="stat-max-depth">0</span>
+                            <span class="stat-label">Max Depth</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-value" id="stat-cells-visited">0</span>
+                            <span class="stat-label">Cells Visited</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-value" id="stat-backtracks">0</span>
+                            <span class="stat-label">Backtracks</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-value" id="stat-comparisons">0</span>
+                            <span class="stat-label">Comparisons</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-value" id="stat-exec-time">0 ms</span>
+                            <span class="stat-label">Trace Time</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Column: 2D Grid, Step Explanation, Call Stack, DFS Tree -->
+            <section class="right-panel">
+                <!-- 1. 2D Character Board Card -->
+                <div class="card board-card">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="3" y1="15" x2="21" y2="15"></line><line x1="9" y1="3" x2="9" y2="21"></line><line x1="15" y1="3" x2="15" y2="21"></line></svg>
+                            <h2>2D Character Grid</h2>
+                        </div>
+                        <div class="grid-controls-inline">
+                            <div class="input-group">
+                                <label for="word-input">Target Word:</label>
+                                <input type="text" id="word-input" value="ABCCED" placeholder="Enter word..." maxlength="20" autocomplete="off" spellcheck="false">
+                            </div>
+
+                            <!-- Numeric Inputs for Rows and Columns -->
+                            <div class="num-size-group">
+                                <div class="num-input-item">
+                                    <label for="rows-num-input">Rows:</label>
+                                    <input type="number" id="rows-num-input" min="1" max="8" value="3" class="num-spin-input">
+                                </div>
+                                <div class="num-input-item">
+                                    <label for="cols-num-input">Cols:</label>
+                                    <input type="number" id="cols-num-input" min="1" max="8" value="4" class="num-spin-input">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Board Container -->
+                    <div class="board-wrapper">
+                        <div id="board-grid" class="board-grid">
+                            <!-- Cells dynamically rendered by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Color Legend -->
+                    <div class="legend-bar">
+                        <div class="legend-item"><span class="legend-box unvisited"></span> Unvisited</div>
+                        <div class="legend-item"><span class="legend-box exploring"></span> Exploring</div>
+                        <div class="legend-item"><span class="legend-box matched"></span> Matched</div>
+                        <div class="legend-item"><span class="legend-box mismatch"></span> Mismatch</div>
+                        <div class="legend-item"><span class="legend-box backtracked"></span> Backtracked</div>
+                        <div class="legend-item"><span class="legend-box head"></span> Active Head</div>
+                    </div>
+                </div>
+
+                <!-- 2. Step Explanation Card -->
+                <div class="card explanation-card">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                            <h2>Step Explanation</h2>
+                        </div>
+                        <span id="execution-status-badge" class="status-badge ready">Ready</span>
+                    </div>
+                    <div class="explanation-body">
+                        <div class="explanation-icon" id="explanation-icon">💡</div>
+                        <div class="explanation-text" id="explanation-text">Click <strong>Start</strong> or <strong>Next Step</strong> to begin visualizing the Word Search backtracking algorithm.</div>
+                    </div>
+                </div>
+
+                <!-- 3. Call Stack Panel -->
+                <div class="card stack-card">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path></svg>
+                            <h2>Call Stack Panel</h2>
+                        </div>
+                        <span id="stack-count-badge" class="pill-badge">Depth: 0</span>
+                    </div>
+                    <div class="stack-container" id="stack-container">
+                        <div class="empty-state">Stack is empty</div>
+                    </div>
+                </div>
+
+                <!-- 4. Search Tree Panel (DFS Search Tree) -->
+                <div class="card tree-card">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="3"></circle><circle cx="5" cy="19" r="3"></circle><circle cx="19" cy="19" r="3"></circle><line x1="12" y1="8" x2="5" y2="16"></line><line x1="12" y1="8" x2="19" y2="16"></line></svg>
+                            <h2>DFS Search Tree</h2>
+                        </div>
+                    </div>
+                    <div class="tree-viewport" id="tree-viewport">
+                        <svg id="tree-svg" class="tree-svg" xmlns="http://www.w3.org/2000/svg">
+                            <g id="tree-edges-layer"></g>
+                            <g id="tree-nodes-layer"></g>
+                        </svg>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Custom Example Generator Modal -->
+    <div id="example-modal" class="modal-overlay">
+        <div class="modal-card card">
+            <div class="modal-header">
+                <h3>Generate Custom Board Example</h3>
+                <button id="btn-modal-close" class="icon-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="modal-rows">Rows (1 - 8):</label>
+                        <input type="number" id="modal-rows" min="1" max="8" value="3">
+                    </div>
+                    <div class="form-group">
+                        <label for="modal-cols">Columns (1 - 8):</label>
+                        <input type="number" id="modal-cols" min="1" max="8" value="4">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="modal-word">Target Word:</label>
+                    <input type="text" id="modal-word" value="ABCCED" placeholder="Enter target word...">
+                </div>
+
+                <div class="form-group">
+                    <label for="modal-letters">Board Letters (spaces or commas between letters, or paste grid):</label>
+                    <textarea id="modal-letters" rows="3" placeholder="A B C E&#10;S F C S&#10;A D E E">A B C E
+S F C S
+A D E E</textarea>
+                    <small class="form-hint">Tip: Leaving letters empty will automatically fill with random letters!</small>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="btn-modal-random" class="btn btn-secondary">Random Letters</button>
+                <button id="btn-modal-default" class="btn btn-outline">Load Default</button>
+                <button id="btn-modal-apply" class="btn btn-primary">Generate Grid</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
